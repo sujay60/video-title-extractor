@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Title Extractor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- PapaParse for CSV processing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <h1>Video Title Extractor</h1>
+                <p class="subtitle">Extract the latest long video title from a list of YouTube channels</p>
+            </div>
+            <div id="status-indicator" class="status-badge status-idle">
+                <div class="status-dot"></div>
+                <span id="status-text">Ready to start</span>
+            </div>
+        </header>
+
+        <!-- API Key Settings Panel -->
+        <div class="glass-panel api-panel">
+            <div class="api-label">
+                <span>🔑</span> YouTube Data API Key
+            </div>
+            <div class="api-input-group">
+                <input type="password" id="api-key-input" placeholder="Paste your YouTube Data API v3 key here...">
+                <button id="btn-save-key" class="btn btn-outline-success">Save Key</button>
+            </div>
+            <a href="https://console.cloud.google.com/apis/credentials" target="_blank" class="api-link">Get a free key</a>
+        </div>
+
+        <!-- Step 1: Upload Card -->
+        <div class="glass-panel upload-panel">
+            <div id="upload-zone" class="upload-zone">
+                <div class="upload-icon">📂</div>
+                <div class="upload-text">Drag & drop your CSV file here</div>
+                <div class="upload-subtext">Must contain a column with YouTube channel links (e.g., 'Link' or 'Channel Link')</div>
+                <input type="file" id="file-input" accept=".csv">
+            </div>
+        </div>
+
+        <!-- Step 2: Dashboard Metrics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Channels</div>
+                <div id="stat-total" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Processed</div>
+                <div id="stat-processed" class="stat-value">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Success</div>
+                <div id="stat-success" class="stat-value text-success">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Failed</div>
+                <div id="stat-failed" class="stat-value text-danger">0</div>
+            </div>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="progress-wrapper">
+            <div class="progress-header">
+                <span>Extraction Progress</span>
+                <span id="progress-percentage">0%</span>
+            </div>
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- Controls Toolbar -->
+        <div class="toolbar">
+            <div class="button-group">
+                <button id="btn-start" class="btn btn-primary" disabled>▶️ Start Extraction</button>
+                <button id="btn-pause" class="btn btn-secondary" disabled>⏸️ Pause</button>
+                <button id="btn-clear" class="btn btn-danger" disabled>🗑️ Clear Data</button>
+            </div>
+            <button id="btn-download" class="btn btn-success" disabled>📥 Download Results</button>
+        </div>
+
+        <!-- Step 3: Interactive Table Preview -->
+        <div class="glass-panel table-panel">
+            <div class="table-header">
+                <h2>Queue Preview</h2>
+            </div>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;">#</th>
+                            <th>Channel Link</th>
+                            <th>Latest Video Title</th>
+                            <th style="width: 120px;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Dynamic Rows Injected by JS -->
+                    </tbody>
+                </table>
+                
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">📝</div>
+                    <div>No CSV file uploaded. Upload a file to preview your queue.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
